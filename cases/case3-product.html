@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能手表 Pro - 产品页面</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+        }
+        .header {
+            background: rgba(10, 10, 10, 0.9);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .buy-btn {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 40px 60px;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0a 70%);
+        }
+        .hero-content {
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-text .tagline {
+            font-size: 24px;
+            color: #999;
+            margin-bottom: 30px;
+        }
+        .hero-text .price {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .hero-text .price span {
+            font-size: 24px;
+            color: #666;
+            text-decoration: line-through;
+            margin-left: 15px;
+        }
+        .features-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+        .features-list li {
+            padding: 12px 0;
+            font-size: 16px;
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .features-list li::before {
+            content: '✓';
+            color: #667eea;
+            font-weight: bold;
+        }
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .product-showcase {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 150px;
+            box-shadow: 0 0 100px rgba(102, 126, 234, 0.5);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 100px rgba(102, 126, 234, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 150px rgba(102, 126, 234, 0.7); }
+        }
+        .specs {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .specs-title {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .spec-card {
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .spec-card:hover { transform: translateY(-5px); }
+        .spec-card .icon { font-size: 40px; margin-bottom: 15px; }
+        .spec-card .label { color: #999; font-size: 14px; margin-bottom: 8px; }
+        .spec-card .value { font-size: 20px; font-weight: bold; }
+        .gallery {
+            padding: 80px 40px;
+            background: #1a1a2e;
+        }
+        .gallery-title {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover { transform: scale(1.05); }
+        .cta {
+            padding: 100px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .cta h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .cta p {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        .cta .buy-btn-lg {
+            padding: 18px 50px;
+            font-size: 18px;
+            background: white;
+            color: #667eea;
+        }
+        .footer {
+            padding: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">⌚ TechWatch</div>
+        <button class="buy-btn">立即购买</button>
+    </div>
+
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>智能手表 Pro</h1>
+                <p class="tagline">重新定义智能穿戴，让科技更有温度</p>
+                <div class="price">
+                    ¥1,999 <span>¥2,499</span>
+                </div>
+                <ul class="features-list">
+                    <li>1.4英寸 AMOLED 高清视网膜屏</li>
+                    <li>ECG心电图监测，24小时健康管理</li>
+                    <li>50米防水，运动模式自动识别</li>
+                    <li>7天超长续航，快充技术</li>
+                    <li>NFC支付，蓝牙通话</li>
+                </ul>
+                <button class="buy-btn" style="font-size: 18px; padding: 16px 40px;">立即购买</button>
+            </div>
+            <div class="hero-image">
+                <div class="product-showcase">⌚</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="specs">
+        <div class="specs-title">技术规格</div>
+        <div class="specs-grid">
+            <div class="spec-card">
+                <div class="icon">📱</div>
+                <div class="label">屏幕尺寸</div>
+                <div class="value">1.4英寸</div>
+            </div>
+            <div class="spec-card">
+                <div class="icon">🔋</div>
+                <div class="label">电池容量</div>
+                <div class="value">470mAh</div>
+            </div>
+            <div class="spec-card">
+                <div class="icon">⚖️</div>
+                <div class="label">重量</div>
+                <div class="value">42g</div>
+            </div>
+            <div class="spec-card">
+                <div class="icon">💧</div>
+                <div class="label">防水等级</div>
+                <div class="value">5ATM</div>
+            </div>
+            <div class="spec-card">
+                <div class="icon">📶</div>
+                <div class="label">连接方式</div>
+                <div class="value">蓝牙5.2</div>
+            </div>
+            <div class="spec-card">
+                <div class="icon">🏃</div>
+                <div class="label">运动模式</div>
+                <div class="value">100+种</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="gallery">
+        <div class="gallery-title">多彩配色</div>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🔵</div>
+            <div class="gallery-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">🔴</div>
+            <div class="gallery-item" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">⚪</div>
+            <div class="gallery-item" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">🟢</div>
+            <div class="gallery-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">🟡</div>
+            <div class="gallery-item" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">🟣</div>
+        </div>
+    </div>
+
+    <div class="cta">
+        <h2>开启智能生活新体验</h2>
+        <p>限时优惠，立即下单享受8折优惠价</p>
+        <button class="buy-btn buy-btn-lg">立即购买 - ¥1,999</button>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2024 TechWatch | 智能手表 Pro | 免费配送 · 7天退换 · 1年质保</p>
+    </div>
+</body>
+</html>
